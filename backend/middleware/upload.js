@@ -8,7 +8,8 @@ if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
 
-const storage = multer.memoryStorage({
+// Storage config
+const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, UPLOAD_DIR);
   },
@@ -31,6 +32,7 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
+// limits: 5MB per file (adjustable)
 const upload = multer({
   storage,
   fileFilter,

@@ -66,6 +66,7 @@ router.post(
         return res.status(400).json({ errors: [{ msg: 'Driving licence and Aadhaar files are required' }] });
       }
 
+      // create user
       user = new User({
         name,
         email,
@@ -73,35 +74,23 @@ router.post(
         password: '' 
       });
 
+      // attach file metadata
       const dl = req.files.drivingLicence[0];
       const ad = req.files.aadhaar[0];
 
-      // user.drivingLicence = {
-      //   filename: dl.filename,
-      //   path: path.relative(process.cwd(), dl.path),
-      //   mimeType: dl.mimetype,
-      //   size: dl.size
-      // };
-
-      // user.aadhaar = {
-      //   filename: ad.filename,
-      //   path: path.relative(process.cwd(), ad.path),
-      //   mimeType: ad.mimetype,
-      //   size: ad.size
-      // };
       user.drivingLicence = {
-  filename: dl.originalname,
-  path: "no-local-path", // just placeholder
-  mimeType: dl.mimetype,
-  size: dl.size
-};
+        filename: dl.filename,
+        path: path.relative(process.cwd(), dl.path),
+        mimeType: dl.mimetype,
+        size: dl.size
+      };
 
-user.aadhaar = {
-  filename: ad.originalname,
-  path: "no-local-path",
-  mimeType: ad.mimetype,
-  size: ad.size
-};
+      user.aadhaar = {
+        filename: ad.filename,
+        path: path.relative(process.cwd(), ad.path),
+        mimeType: ad.mimetype,
+        size: ad.size
+      };
 
       // hash password
       const salt = await bcrypt.genSalt(10);
@@ -128,7 +117,6 @@ user.aadhaar = {
 
     } catch (err) {
       console.error(err);
-      console.log("FILES:", req.files);
       // on server error, cleanup files
       if (req.files) {
         Object.values(req.files).flat().forEach(f => {

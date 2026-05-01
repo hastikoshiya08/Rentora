@@ -251,7 +251,7 @@ const RegisterModal = ({ onRegister }) => {
           </div>
           
           {/* Confirm Password */}
-          <div className="relative mt-3">
+          {/* <div className="relative mt-3">
             <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
             <input
               type="password"
@@ -267,8 +267,7 @@ const RegisterModal = ({ onRegister }) => {
                 {confirmError}
               </p>
             )}
-          </div>
-          
+          </div> */}
           <div className="relative mt-3">
             <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
 

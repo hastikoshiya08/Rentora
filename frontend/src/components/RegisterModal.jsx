@@ -21,7 +21,7 @@ const RegisterModal = ({ onRegister }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  //const [confirmError, setConfirmError] = useState("");
+  const [confirmError, setConfirmError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const validatePassword = (password) => {
@@ -251,7 +251,7 @@ const RegisterModal = ({ onRegister }) => {
           </div>
           
           {/* Confirm Password */}
-          {/* <div className="relative mt-3">
+          <div className="relative mt-3">
             <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
             <input
               type="password"
@@ -267,7 +267,8 @@ const RegisterModal = ({ onRegister }) => {
                 {confirmError}
               </p>
             )}
-          </div> */}
+          </div>
+          
           <div className="relative mt-3">
             <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
 

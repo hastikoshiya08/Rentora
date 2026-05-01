@@ -11,21 +11,23 @@ connectDB();
 
 const server = http.createServer(app);
 
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://bookmycar-tau.vercel.app", // ✅ aa add karo
-    "https://rentora-1q2y.vercel.app/",
-    "https://rentora-1q2y-q43pl9h37-hastikoshiya08s-projects.vercel.app/"
-  ],
-  credentials: true
-}));
-
-//  Allowed Origins
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://bookmycar-tau.vercel.app",
+  "https://rentora-1q2y.vercel.app", // ✅ aa add karo
+  "https://rentora-car-rental-service.vercel.app",
+  "https://rentora-car-rental-service-o5x8kbaov-hastikoshiya08s-projects.vercel.app"
 ];
+
+app.use(cors({
+  origin: function(origin, callback){
+    if(!origin || allowedOrigins.includes(origin)){
+      callback(null, true);
+    } else {
+      callback(new Error("CORS not allowed"));
+    }
+  },
+  credentials: true
+}));
 
 //  Socket.io Setup
 const io = new Server(server, {

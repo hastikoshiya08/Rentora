@@ -13,9 +13,9 @@ const server = http.createServer(app);
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://rentora-1q2y.vercel.app", // ✅ aa add karo
-  "https://rentora-car-rental-service.vercel.app",
-  "https://rentora-car-rental-service-o5x8kbaov-hastikoshiya08s-projects.vercel.app"
+  // "https://rentora-1q2y.vercel.app", // ✅ aa add karo
+  // "https://rentora-car-rental-service.vercel.app",
+  // "https://rentora-car-rental-service-o5x8kbaov-hastikoshiya08s-projects.vercel.app"
 ];
 
 app.use(cors({
